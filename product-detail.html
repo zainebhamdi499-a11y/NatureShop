@@ -1,0 +1,333 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Découvrez les détails de nos produits naturels NatureShop.">
+
+    <title>Détails du produit | NatureShop</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/main.css">
+
+    <!-- JavaScript -->
+    <script src="js/main.js" defer></script>
+    <script src="js/product-detail.js" defer></script>
+</head>
+
+<body>
+
+    <!-- ACCESSIBILITÉ -->
+    <a href="#main-content" class="skip-link">
+        Passer au contenu principal
+    </a>
+
+    <!-- HEADER -->
+    <header class="header">
+
+        <div class="container header__container">
+
+            <a href="index.html" class="header__logo">
+                NATURESHOP
+            </a>
+
+            <button class="header__menu-toggle"
+                    type="button"
+                    aria-label="Ouvrir le menu"
+                    aria-expanded="false"
+                    aria-controls="main-navigation"
+                    data-menu-toggle>
+                ☰
+            </button>
+
+            <nav class="header__nav"
+                 id="main-navigation"
+                 aria-label="Navigation principale">
+
+                <ul class="header__list">
+                    <li>
+                        <a href="index.html">Accueil</a>
+                    </li>
+
+                    <li>
+                        <a href="products.html">Boutique</a>
+                    </li>
+
+                    <li>
+                        <a href="contact.html">Contact</a>
+                    </li>
+                </ul>
+
+            </nav>
+
+            <div class="header__actions">
+
+                <a href="cart.html" aria-label="Voir le panier">
+                    Panier
+                    <span class="header__cart-count">0</span>
+                </a>
+
+                <button class="header__theme-toggle"
+                        type="button"
+                        data-theme-toggle
+                        aria-label="Changer le thème">
+                    ☾
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+    <!-- CONTENU PRINCIPAL -->
+    <main id="main-content">
+
+        <!-- BREADCRUMB -->
+        <section class="breadcrumb section">
+
+            <div class="container">
+
+                <p>
+                    <a href="index.html">Accueil</a>
+                    /
+                    <a href="products.html">Boutique</a>
+                    /
+                    <span id="breadcrumb-product">Produit</span>
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- DETAIL PRODUIT -->
+        <section class="product-detail section">
+
+            <div class="container">
+
+                <div class="product-detail__grid">
+
+                    <!-- IMAGE DU PRODUIT -->
+                    <div class="product-detail__image">
+
+                        <img
+                            id="product-image"
+                            src="assets/images/serum.webp"
+                            alt="Produit NatureShop"
+                            width="600"
+                            height="600"
+                            loading="lazy"
+                            decoding="async">
+
+                    </div>
+
+                    <!-- INFORMATIONS DU PRODUIT -->
+                    <div class="product-detail__info">
+
+                        <span class="section__subtitle">
+                            NATURESHOP COLLECTION
+                        </span>
+
+                        <h1 id="product-name">
+                            Sérum Éclat
+                        </h1>
+
+                        <p class="product-detail__price"
+                           id="product-price">
+                            45,000 TND
+                        </p>
+
+                        <p class="product-detail__description"
+                           id="product-description">
+                            Découvrez notre sérum naturel pour une peau douce et éclatante.
+                        </p>
+
+                        <div class="product-detail__separator"></div>
+
+                        <!-- CATÉGORIE -->
+                        <p>
+                            <strong>Catégorie :</strong>
+                            <span id="product-category">
+                                Soins visage
+                            </span>
+                        </p>
+
+                        <!-- DISPONIBILITÉ -->
+                        <p>
+                            <strong>Disponibilité :</strong>
+                            <span class="product-availability">
+                                En stock
+                            </span>
+                        </p>
+
+                        <!-- QUANTITÉ -->
+                        <div class="product-quantity">
+
+                            <label for="quantity">
+                                Quantité :
+                            </label>
+
+                            <div class="quantity-control">
+
+                                <button
+                                    type="button"
+                                    id="decrease-quantity"
+                                    aria-label="Diminuer la quantité">
+                                    −
+                                </button>
+
+                                <input
+                                    type="number"
+                                    id="quantity"
+                                    name="quantity"
+                                    value="1"
+                                    min="1"
+                                    max="10"
+                                    step="1"
+                                    required
+                                    aria-label="Quantité du produit">
+
+                                <button
+                                    type="button"
+                                    id="increase-quantity"
+                                    aria-label="Augmenter la quantité">
+                                    +
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                        <!-- AJOUT AU PANIER -->
+                        <button
+                            class="btn product-detail__add"
+                            type="button"
+                            id="add-to-cart">
+
+                            Ajouter au panier
+
+                        </button>
+
+                        <!-- MESSAGE PANIER -->
+                        <p id="cart-message"
+                           role="status"
+                           aria-live="polite">
+                        </p>
+
+                        <!-- RETOUR BOUTIQUE -->
+                        <a href="products.html"
+                           class="product-detail__back">
+
+                            ← Retour à la boutique
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- DESCRIPTION DÉTAILLÉE -->
+        <section class="product-description section">
+
+            <div class="container">
+
+                <div class="section__header">
+
+                    <span class="section__subtitle">
+                        NATURESHOP
+                    </span>
+
+                    <h2 class="section__title">
+                        À propos du produit
+                    </h2>
+
+                </div>
+
+                <div class="product-description__content">
+
+                    <h3>Description</h3>
+
+                    <p id="product-long-description">
+                        Un soin naturel conçu pour prendre soin de votre peau
+                        au quotidien.
+                    </p>
+
+                    <h3>Conseils d'utilisation</h3>
+
+                    <p id="product-usage">
+                        Appliquer délicatement sur la peau selon les besoins.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="container footer__container">
+
+            <!-- MARQUE -->
+            <div class="footer__brand">
+
+                <a href="index.html" class="footer__logo">
+                    NATURESHOP
+                </a>
+
+                <p>
+                    La beauté naturelle, au quotidien.
+                </p>
+
+            </div>
+
+            <!-- NAVIGATION -->
+            <div class="footer__links">
+
+                <h2>Navigation</h2>
+
+                <ul>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="products.html">Boutique</a></li>
+                    <li><a href="cart.html">Panier</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+
+            </div>
+
+            <!-- CONTACT -->
+            <div class="footer__contact">
+
+                <h2>Contactez-nous</h2>
+
+                <p>Email : contact@natureshop.tn</p>
+                <p>Tunisie</p>
+
+            </div>
+
+        </div>
+
+        <!-- COPYRIGHT -->
+        <div class="footer__bottom">
+
+            <p>
+                © 2026 NatureShop. Tous droits réservés.
+            </p>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>

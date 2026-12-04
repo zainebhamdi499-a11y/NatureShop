@@ -1,0 +1,530 @@
+
+/* =========================================
+   NATURESHOP - COMPONENTS.CSS
+   Boutons, cartes, catégories, filtres, formulaires
+========================================= */
+
+
+/* =========================================
+   1. BOUTONS
+========================================= */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 45px;
+    padding: 12px 25px;
+    border: 1px solid var(--color-gold);
+    border-radius: 30px;
+    background: var(--color-gold);
+    color: var(--color-black);
+    font-family: var(--font-main);
+    font-size: 15px;
+    font-weight: 700;
+    text-align: center;
+    cursor: pointer;
+    transition: var(--transition);
+
+    &:hover {
+        border-color: var(--color-black);
+        background: var(--color-black);
+        color: var(--color-gold);
+        transform: translateY(-2px);
+    }
+
+    &:focus-visible {
+        outline: 3px solid var(--color-gold-text);
+        outline-offset: 3px;
+    }
+
+    &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        transform: none;
+    }
+}
+
+.btn--dark {
+    border-color: var(--color-black);
+    background: var(--color-black);
+    color: var(--color-white);
+
+    &:hover {
+        border-color: var(--color-gold);
+        background: var(--color-gold);
+        color: var(--color-black);
+    }
+}
+
+.btn--small {
+    min-height: 38px;
+    padding: 9px 17px;
+    font-size: 13px;
+}
+
+.btn--full {
+    width: 100%;
+}
+
+
+/* =========================================
+   2. CARTES PRODUITS
+========================================= */
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    align-items: stretch;
+    gap: 24px;
+}
+
+.product-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    height: 100%;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+    box-shadow: var(--shadow);
+    text-align: center;
+    transition: var(--transition);
+
+    &:hover {
+        transform: translateY(-6px);
+        box-shadow: var(--shadow-hover);
+    }
+}
+
+/* Images */
+
+.product-card__image {
+    display: block;
+    width: 100%;
+    height: 240px;
+    overflow: hidden;
+    background: var(--color-cream);
+}
+
+img.product-card__image {
+    padding: 15px;
+    object-fit: contain;
+}
+
+.product-card__image img {
+    width: 100%;
+    height: 100%;
+    padding: 15px;
+    object-fit: contain;
+}
+
+/* Contenu des cartes de la boutique */
+
+.product-card__content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 20px;
+}
+
+.product-card__content .product-card__category {
+    margin-bottom: 4px;
+    color: var(--color-gold-text);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.product-card__content h3 {
+    margin: 6px 0 10px;
+    font-size: 19px;
+}
+
+.product-card__content p {
+    color: var(--color-muted);
+    font-size: 14px;
+}
+
+.product-card__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 12px;
+}
+
+.product-price {
+    color: var(--color-gold-text);
+    font-size: 17px;
+    font-weight: bold;
+}
+
+/* Titre, prix et bouton de l'accueil */
+
+.product-card__title {
+    min-height: 48px;
+    margin: 15px 0 8px;
+    padding: 0 16px;
+    font-size: 20px;
+}
+
+.product-card__price {
+    margin-bottom: 15px;
+    padding: 0 16px;
+    color: var(--color-gold-text);
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.product-card > .btn {
+    margin: auto 16px 18px;
+}
+
+
+/* =========================================
+   3. BADGES
+========================================= */
+
+.badge {
+    display: inline-block;
+    padding: 6px 13px;
+    border-radius: 20px;
+    background: var(--color-gold);
+    color: var(--color-black);
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.product-card > .badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+}
+
+
+/* =========================================
+   4. CATÉGORIES
+   CSS Nesting
+========================================= */
+
+.categories__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 22px;
+}
+
+.category-card {
+    display: block;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: var(--color-cream);
+    box-shadow: var(--shadow);
+    text-align: center;
+    transition: var(--transition);
+
+    &:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-hover);
+    }
+
+    img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        transition: transform 0.4s ease;
+    }
+
+    &:hover img {
+        transform: scale(1.05);
+    }
+
+    h3 {
+        padding: 17px 10px;
+        font-size: 19px;
+    }
+}
+
+
+/* =========================================
+   5. FILTRES BOUTIQUE
+========================================= */
+
+.shop-filters {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 18px;
+    width: 100%;
+    max-width: 850px;
+    margin: 30px auto;
+}
+
+.shop-filters input,
+.shop-filters select,
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    min-width: 0;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background: var(--color-surface);
+    color: var(--color-text);
+    font-family: inherit;
+    font-size: 15px;
+}
+
+.shop-filters input,
+.shop-filters select {
+    height: 52px;
+    padding: 0 15px;
+}
+
+.shop-filters input:focus,
+.shop-filters select:focus,
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--color-gold);
+    outline: none;
+}
+
+.shop-filters input:focus-visible,
+.shop-filters select:focus-visible,
+.form-group input:focus-visible,
+.form-group select:focus-visible,
+.form-group textarea:focus-visible {
+    outline: 2px solid var(--color-gold-text);
+    outline-offset: 2px;
+}
+
+#no-results {
+    margin: 30px 0;
+    color: var(--color-muted);
+    text-align: center;
+}
+
+
+/* =========================================
+   6. FORMULAIRES
+========================================= */
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    padding: 14px;
+}
+
+.form-group textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+.form-group input:user-invalid,
+.form-group select:user-invalid,
+.form-group textarea:user-invalid {
+    border-color: var(--color-error);
+}
+
+#form-message {
+    margin-top: 15px;
+    font-weight: bold;
+    line-height: 1.6;
+}
+
+#form-message.success {
+    color: var(--color-success);
+}
+
+#form-message.error {
+    color: var(--color-error);
+}
+
+
+/* =========================================
+   7. CONTRÔLE DE QUANTITÉ
+========================================= */
+
+.quantity-control {
+    display: inline-flex;
+    align-items: center;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-small);
+    background: var(--color-surface);
+}
+
+.quantity-control button {
+    width: 42px;
+    height: 44px;
+    border: none;
+    background: transparent;
+    color: var(--color-text);
+    font-size: 20px;
+    transition: var(--transition);
+    cursor: pointer;
+}
+
+.quantity-control button:hover {
+    background: var(--color-cream);
+    color: var(--color-gold-text);
+}
+
+.quantity-control button:focus-visible,
+.quantity-control input:focus-visible {
+    outline: 2px solid var(--color-gold-text);
+    outline-offset: -2px;
+}
+
+.quantity-control input {
+    width: 58px;
+    height: 44px;
+    border: none;
+    border-inline: 1px solid var(--color-border);
+    background: transparent;
+    color: var(--color-text);
+    font-weight: 700;
+    text-align: center;
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+.quantity-control input::-webkit-outer-spin-button,
+.quantity-control input::-webkit-inner-spin-button {
+    margin: 0;
+    -webkit-appearance: none;
+}
+
+
+/* =========================================
+   8. RESPONSIVE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .product-grid,
+    .categories__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .product-card__image {
+        height: 160px;
+    }
+
+    img.product-card__image,
+    .product-card__image img {
+        padding: 10px;
+    }
+
+    .product-card__content {
+        padding: 12px;
+    }
+
+    .product-card__content h3,
+    .product-card__title {
+        min-height: 0;
+        font-size: 16px;
+    }
+
+    .product-card__content p {
+        font-size: 13px;
+    }
+
+    .product-card__title,
+    .product-card__price {
+        padding: 0 10px;
+    }
+
+    .product-card__footer {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
+
+    .product-card .btn {
+        width: 100%;
+        padding: 10px 8px;
+        font-size: 13px;
+    }
+
+    .product-card > .btn {
+        width: auto;
+        margin: auto 10px 12px;
+    }
+
+    .shop-filters {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin: 25px auto;
+    }
+}
+
+
+/* =========================================
+   9. PETITS ÉCRANS
+========================================= */
+
+@media (max-width: 380px) {
+
+    .product-grid,
+    .categories__grid {
+        gap: 8px;
+    }
+
+    .product-card__image {
+        height: 140px;
+    }
+
+    .product-card__content h3,
+    .product-card__title {
+        font-size: 14px;
+    }
+
+    .product-price,
+    .product-card__price {
+        font-size: 14px;
+    }
+}
+
+
+/* =========================================
+   10. CONTAINER QUERY
+========================================= */
+
+.product-card__content {
+    container-type: inline-size;
+    container-name: product;
+}
+
+@container product (max-width: 250px) {
+
+    .product-card__footer {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .product-card__footer .btn {
+        width: 100%;
+    }
+
+    .product-card__content h3 {
+        font-size: 16px;
+    }
+}

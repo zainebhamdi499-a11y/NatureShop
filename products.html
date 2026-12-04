@@ -1,0 +1,670 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Découvrez tous les produits naturels NatureShop.">
+
+    <title>Notre Boutique | NatureShop</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/main.css">
+
+    <!-- JAVASCRIPT -->
+    <script src="js/main.js" defer></script>
+    <script src="js/products.js" defer></script>
+</head>
+
+<body>
+
+    <!-- ACCESSIBILITÉ -->
+    <a href="#main-content" class="skip-link">
+        Passer au contenu principal
+    </a>
+
+    <!-- HEADER -->
+    <header class="header">
+
+        <div class="container header__container">
+
+            <a href="index.html" class="header__logo">
+                NATURESHOP
+            </a>
+
+            <button class="header__menu-toggle"
+                    type="button"
+                    aria-label="Ouvrir le menu"
+                    aria-expanded="false"
+                    aria-controls="main-navigation"
+                    data-menu-toggle>
+                ☰
+            </button>
+
+            <nav class="header__nav"
+                 id="main-navigation"
+                 aria-label="Navigation principale">
+
+                <ul class="header__list">
+
+                    <li>
+                        <a href="index.html">Accueil</a>
+                    </li>
+
+                    <li>
+                        <a href="products.html" aria-current="page">
+                            Boutique
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="contact.html">Contact</a>
+                    </li>
+
+                </ul>
+
+            </nav>
+
+            <div class="header__actions">
+
+                <a href="cart.html" aria-label="Voir le panier">
+                    Panier
+                    <span class="header__cart-count">0</span>
+                </a>
+
+                <button class="header__theme-toggle"
+                        type="button"
+                        data-theme-toggle
+                        aria-label="Changer le thème">
+                    ☾
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+    <!-- CONTENU PRINCIPAL -->
+    <main id="main-content">
+
+        <!-- HERO -->
+        <section class="shop-hero">
+
+            <div class="container">
+
+                <p class="section__subtitle">
+                    NATURESHOP
+                </p>
+
+                <h1>Notre Boutique</h1>
+
+                <p>
+                    Découvrez notre collection de produits naturels
+                    pour prendre soin de votre peau et de votre bien-être.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- CATÉGORIES -->
+        <section class="categories section">
+
+            <div class="container">
+
+                <div class="section__header">
+
+                    <p class="section__subtitle">
+                        EXPLOREZ NOS UNIVERS
+                    </p>
+
+                    <h2>Nos Catégories</h2>
+
+                </div>
+
+                <div class="categories__grid">
+
+                    <!-- CATÉGORIE 1 -->
+                    <a href="products.html?categorie=visage"
+                       class="category-card">
+
+                        <img
+                            src="assets/images/soins-visage.webp"
+                            alt="Soins du visage"
+                            width="400"
+                            height="200"
+                            loading="lazy"
+                            decoding="async">
+
+                        <h3>Soins du visage</h3>
+
+                    </a>
+
+                    <!-- CATÉGORIE 2 -->
+                    <a href="products.html?categorie=savon"
+                       class="category-card">
+
+                        <img
+                            src="assets/images/savons.webp"
+                            alt="Savons naturels"
+                            width="400"
+                            height="200"
+                            loading="lazy"
+                            decoding="async">
+
+                        <h3>Savons naturels</h3>
+
+                    </a>
+
+                    <!-- CATÉGORIE 3 -->
+                    <a href="products.html?categorie=huile"
+                       class="category-card">
+
+                        <img
+                            src="assets/images/huiles.webp"
+                            alt="Huiles essentielles"
+                            width="400"
+                            height="200"
+                            loading="lazy"
+                            decoding="async">
+
+                        <h3>Huiles essentielles</h3>
+
+                    </a>
+
+                    <!-- CATÉGORIE 4 -->
+                    <a href="products.html?categorie=cosmetique"
+                       class="category-card">
+
+                        <img
+                            src="assets/images/cosmetiques.webp"
+                            alt="Cosmétiques naturels"
+                            width="400"
+                            height="200"
+                            loading="lazy"
+                            decoding="async">
+
+                        <h3>Cosmétiques</h3>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- LISTE DES PRODUITS -->
+        <section class="products-section section">
+
+            <div class="container">
+
+                <div class="section__header">
+
+                    <p class="section__subtitle">
+                        NOTRE SÉLECTION
+                    </p>
+
+                    <h2>Tous nos produits</h2>
+
+                    <p>
+                        Des soins naturels sélectionnés avec attention.
+                    </p>
+
+                </div>
+
+                <!-- RECHERCHE ET FILTRES -->
+                <div class="shop-filters">
+
+                    <input
+                        type="search"
+                        id="product-search"
+                        placeholder="Rechercher un produit..."
+                        aria-label="Rechercher un produit">
+
+                    <select
+                        id="category-filter"
+                        aria-label="Choisir une catégorie">
+
+                        <option value="">
+                            Toutes les catégories
+                        </option>
+
+                        <option value="visage">
+                            Soins du visage
+                        </option>
+
+                        <option value="savon">
+                            Savons naturels
+                        </option>
+
+                        <option value="huile">
+                            Huiles essentielles
+                        </option>
+
+                        <option value="cosmetique">
+                            Cosmétiques
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <!-- MESSAGE AUCUN RÉSULTAT -->
+                <p id="no-results"
+                   role="status"
+                   aria-live="polite"
+                   hidden>
+
+                    Aucun produit ne correspond à votre recherche.
+
+                </p>
+
+                <!-- GRILLE DES PRODUITS -->
+                <div class="product-grid" id="product-grid">
+
+                    <!-- PRODUIT 1 : SERUM -->
+                    <article class="product-card"
+                             data-category="visage">
+
+                        <a href="product-detail.html?product=serum">
+
+                            <div class="product-card__image">
+
+                                <img
+                                    src="assets/images/serum.webp"
+                                    alt="Sérum Éclat"
+                                    width="400"
+                                    height="400"
+                                    loading="lazy"
+                                    decoding="async">
+
+                            </div>
+
+                        </a>
+
+                        <div class="product-card__content">
+
+                            <p class="product-card__category">
+                                SOINS DU VISAGE
+                            </p>
+
+                            <h3>
+                                <a href="product-detail.html?product=serum">
+                                    Sérum Éclat
+                                </a>
+                            </h3>
+
+                            <p>
+                                Un sérum naturel pour une peau lumineuse
+                                et éclatante.
+                            </p>
+
+                            <div class="product-card__footer">
+
+                                <span class="product-price">
+                                    45,000 TND
+                                </span>
+
+                                <a href="product-detail.html?product=serum"
+                                   class="btn btn--small">
+
+                                    Voir le produit
+
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                    <!-- PRODUIT 2 : CREME -->
+                    <article class="product-card"
+                             data-category="visage">
+
+                        <a href="product-detail.html?product=creme">
+
+                            <div class="product-card__image">
+
+                                <img
+                                    src="assets/images/creme.webp"
+                                    alt="Crème Hydratante"
+                                    width="400"
+                                    height="400"
+                                    loading="lazy"
+                                    decoding="async">
+
+                            </div>
+
+                        </a>
+
+                        <div class="product-card__content">
+
+                            <p class="product-card__category">
+                                SOINS DU VISAGE
+                            </p>
+
+                            <h3>
+                                <a href="product-detail.html?product=creme">
+                                    Crème Hydratante
+                                </a>
+                            </h3>
+
+                            <p>
+                                Une crème douce pour hydrater votre peau
+                                quotidiennement.
+                            </p>
+
+                            <div class="product-card__footer">
+
+                                <span class="product-price">
+                                    35,000 TND
+                                </span>
+
+                                <a href="product-detail.html?product=creme"
+                                   class="btn btn--small">
+
+                                    Voir le produit
+
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                    <!-- PRODUIT 3 : SAVON -->
+                    <article class="product-card"
+                             data-category="savon">
+
+                        <a href="product-detail.html?product=savon">
+
+                            <div class="product-card__image">
+
+                                <img
+                                    src="assets/images/savon.webp"
+                                    alt="Savon Naturel"
+                                    width="400"
+                                    height="400"
+                                    loading="lazy"
+                                    decoding="async">
+
+                            </div>
+
+                        </a>
+
+                        <div class="product-card__content">
+
+                            <p class="product-card__category">
+                                SAVONS NATURELS
+                            </p>
+
+                            <h3>
+                                <a href="product-detail.html?product=savon">
+                                    Savon Naturel
+                                </a>
+                            </h3>
+
+                            <p>
+                                Un savon naturel pour nettoyer votre peau
+                                en douceur.
+                            </p>
+
+                            <div class="product-card__footer">
+
+                                <span class="product-price">
+                                    18,000 TND
+                                </span>
+
+                                <a href="product-detail.html?product=savon"
+                                   class="btn btn--small">
+
+                                    Voir le produit
+
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                    <!-- PRODUIT 4 : HUILE -->
+                    <article class="product-card"
+                             data-category="huile">
+
+                        <a href="product-detail.html?product=huile">
+
+                            <div class="product-card__image">
+
+                                <img
+                                    src="assets/images/huile.webp"
+                                    alt="Huile Essentielle"
+                                    width="400"
+                                    height="400"
+                                    loading="lazy"
+                                    decoding="async">
+
+                            </div>
+
+                        </a>
+
+                        <div class="product-card__content">
+
+                            <p class="product-card__category">
+                                HUILES ESSENTIELLES
+                            </p>
+
+                            <h3>
+                                <a href="product-detail.html?product=huile">
+                                    Huile Essentielle
+                                </a>
+                            </h3>
+
+                            <p>
+                                Une huile naturelle pour votre routine
+                                de bien-être.
+                            </p>
+
+                            <div class="product-card__footer">
+
+                                <span class="product-price">
+                                    50,000 TND
+                                </span>
+
+                                <a href="product-detail.html?product=huile"
+                                   class="btn btn--small">
+
+                                    Voir le produit
+
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                    <!-- PRODUIT 5 : MASQUE -->
+                    <article class="product-card"
+                             data-category="visage">
+
+                        <a href="product-detail.html?product=masque">
+
+                            <div class="product-card__image">
+
+                                <img
+                                    src="assets/images/natureshop_masque_purifiant.png"
+                                    alt="Masque Purifiant à l'argile verte et à l'aloe vera"
+                                    width="400"
+                                    height="400"
+                                    loading="lazy"
+                                    decoding="async">
+
+                            </div>
+
+                        </a>
+
+                        <div class="product-card__content">
+
+                            <p class="product-card__category">
+                                SOINS DU VISAGE
+                            </p>
+
+                            <h3>
+                                <a href="product-detail.html?product=masque">
+                                    Masque Purifiant
+                                </a>
+                            </h3>
+
+                            <p>
+                                Un masque naturel pour purifier et nettoyer
+                                la peau.
+                            </p>
+
+                            <div class="product-card__footer">
+
+                                <span class="product-price">
+                                    28,000 TND
+                                </span>
+
+                                <a href="product-detail.html?product=masque"
+                                   class="btn btn--small">
+
+                                    Voir le produit
+
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                    <!-- PRODUIT 6 : LAIT CORPOREL -->
+                    <article class="product-card"
+                             data-category="cosmetique">
+
+                        <a href="product-detail.html?product=lait">
+
+                            <div class="product-card__image">
+
+                                <img
+                                    src="assets/images/natureshop_lait_corporel.png"
+                                    alt="Lait corporel à l'aloe vera et au karité"
+                                    width="400"
+                                    height="400"
+                                    loading="lazy"
+                                    decoding="async">
+
+                            </div>
+
+                        </a>
+
+                        <div class="product-card__content">
+
+                            <p class="product-card__category">
+                                COSMÉTIQUES
+                            </p>
+
+                            <h3>
+                                <a href="product-detail.html?product=lait">
+                                    Lait Corporel
+                                </a>
+                            </h3>
+
+                            <p>
+                                Un lait corporel naturel pour hydrater
+                                votre peau.
+                            </p>
+
+                            <div class="product-card__footer">
+
+                                <span class="product-price">
+                                    32,000 TND
+                                </span>
+
+                                <a href="product-detail.html?product=lait"
+                                   class="btn btn--small">
+
+                                    Voir le produit
+
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="container footer__container">
+
+            <!-- MARQUE -->
+            <div class="footer__brand">
+
+                <a href="index.html" class="footer__logo">
+                    NATURESHOP
+                </a>
+
+                <p>
+                    La beauté naturelle, au quotidien.
+                </p>
+
+            </div>
+
+            <!-- NAVIGATION -->
+            <div class="footer__links">
+
+                <h2>Navigation</h2>
+
+                <ul>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="products.html">Boutique</a></li>
+                    <li><a href="cart.html">Panier</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+
+            </div>
+
+            <!-- CONTACT -->
+            <div class="footer__contact">
+
+                <h2>Contactez-nous</h2>
+
+                <p>Email : contact@natureshop.tn</p>
+                <p>Tunisie</p>
+
+            </div>
+
+        </div>
+
+        <!-- COPYRIGHT -->
+        <div class="footer__bottom">
+
+            <p>
+                © 2026 NatureShop. Tous droits réservés.
+            </p>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,135 @@
+
+/* =========================================
+   NATURESHOP - TOKENS.CSS
+   Variables globales du projet
+   Couleurs accessibles WCAG 2.2 AA
+========================================= */
+
+/* =========================================
+   1. THEME CLAIR
+========================================= */
+
+:root {
+
+    /* COULEURS DE BASE */
+    --color-black: #111111;
+    --color-white: #ffffff;
+
+    /* DORÉ */
+    --color-gold: #c9a044;
+    --color-gold-dark: #a9822e;
+    --color-gold-text: #795817;
+
+    /* FOCUS CLAVIER */
+    --color-focus: #795817;
+
+    /* COULEURS GENERALES */
+    --color-cream: #f8f5ef;
+    --color-muted: #626262;
+
+    --color-border: #767676;
+    --color-background: #ffffff;
+    --color-surface: #ffffff;
+    --color-text: #222222;
+    --color-heading: #111111;
+
+    /* ETATS */
+    --color-success: #216e2a;
+    --color-error: #b42318;
+    --color-warning: #855000;
+
+    /* TYPOGRAPHIE */
+    --font-main: Arial, Helvetica, sans-serif;
+    --font-title: Georgia, "Times New Roman", serif;
+
+    --font-size-small: 13px;
+    --font-size-normal: 16px;
+    --font-size-large: 20px;
+
+    /* DIMENSIONS */
+    --container-width: 1200px;
+
+    --radius: 12px;
+    --radius-small: 7px;
+    --radius-large: 20px;
+
+    /* OMBRES */
+    --shadow: 0 5px 20px rgba(0, 0, 0, 0.07);
+    --shadow-hover: 0 10px 28px rgba(0, 0, 0, 0.12);
+
+    /* TRANSITIONS */
+    --transition: 0.3s ease;
+
+    /* ESPACEMENTS */
+    --spacing-small: 10px;
+    --spacing-medium: 20px;
+    --spacing-large: 40px;
+
+    /* TOKENS SEMANTIQUES */
+    --color-primary: var(--color-gold);
+    --color-primary-hover: var(--color-gold-dark);
+    --color-page: var(--color-background);
+    --color-card: var(--color-surface);
+    --color-body-text: var(--color-text);
+    --color-title: var(--color-heading);
+    --color-secondary-text: var(--color-muted);
+    --color-outline: var(--color-border);
+
+    --spacing-section: var(--spacing-large);
+    --radius-card: var(--radius);
+}
+
+
+/* =========================================
+   2. THEME SOMBRE
+========================================= */
+
+html[data-theme="dark"] {
+
+    --color-black: #0d0d0d;
+    --color-white: #ffffff;
+
+    /* DORÉ */
+    --color-gold: #d6b45e;
+    --color-gold-dark: #c9a044;
+    --color-gold-text: #e0bd6c;
+
+    /* FOCUS CLAVIER */
+    --color-focus: #e0bd6c;
+
+    /* COULEURS GENERALES */
+    --color-cream: #252525;
+    --color-muted: #cccccc;
+
+    --color-border: #666666;
+    --color-background: #181818;
+    --color-surface: #292929;
+    --color-text: #eeeeee;
+    --color-heading: #ffffff;
+
+    /* ETATS */
+    --color-success: #75d982;
+    --color-error: #ff7770;
+    --color-warning: #ffd166;
+
+    /* OMBRES */
+    --shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+    --shadow-hover: 0 10px 28px rgba(0, 0, 0, 0.5);
+}
+
+
+/* =========================================
+   3. SEPARATION DES ELEMENTS
+========================================= */
+
+html[data-theme="dark"] .header {
+    border-bottom: 1px solid var(--color-border);
+}
+
+html[data-theme="dark"] .footer {
+    border-top: 1px solid var(--color-border);
+}
+
+html[data-theme="dark"] .btn--dark {
+    border-color: var(--color-gold);
+}

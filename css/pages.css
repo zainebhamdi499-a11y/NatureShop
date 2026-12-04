@@ -1,0 +1,640 @@
+/* =========================================
+   NATURESHOP - PAGES.CSS
+   Accueil, Boutique, Détail, Panier, Contact
+========================================= */
+
+/* =========================================
+   1. ACCUEIL
+========================================= */
+
+.hero {
+    padding: 65px 0;
+    background: var(--color-cream);
+}
+
+.hero__container,
+.promotion__container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 45px;
+}
+
+.hero__title {
+    margin: 12px 0 18px;
+    font-size: clamp(36px, 5vw, 56px);
+    line-height: 1.12;
+}
+
+.hero__description {
+    max-width: 560px;
+    margin-bottom: 26px;
+    color: var(--color-muted);
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+.hero__image,
+.promotion__image {
+    min-width: 0;
+    overflow: hidden;
+    border-radius: var(--radius);
+}
+
+.hero__image img {
+    width: 100%;
+    max-height: 440px;
+    object-fit: contain;
+}
+
+.products-section__more {
+    margin-top: 40px;
+    text-align: center;
+}
+
+/* PROMOTION (toujours sur fond noir) */
+
+.promotion {
+    padding: 65px 0;
+    overflow: hidden;
+    background: var(--color-black);
+    color: white;
+}
+
+.promotion__content {
+    min-width: 0;
+}
+
+.promotion .section__subtitle {
+    color: var(--color-gold);
+}
+
+.promotion__content h2 {
+    margin: 12px 0 18px;
+    color: white;
+    font-size: clamp(30px, 4vw, 42px);
+    line-height: 1.2;
+}
+
+.promotion__content p {
+    margin-bottom: 24px;
+    color: #eeeeee;
+    line-height: 1.7;
+}
+
+.promotion__image {
+    background: #211b12;
+}
+
+.promotion__image img {
+    width: 100%;
+    object-fit: contain;
+    border-radius: var(--radius);
+}
+
+/* =========================================
+   2. BANNIERES (boutique, panier, contact)
+========================================= */
+
+.shop-hero,
+.cart-hero,
+.contact-hero {
+    padding: 70px 0;
+    background: var(--color-cream);
+    text-align: center;
+}
+
+.shop-hero h1 {
+    margin-bottom: 12px;
+    font-size: clamp(28px, 4vw, 40px);
+}
+
+.shop-hero p,
+.cart-hero p,
+.contact-hero p {
+    max-width: 620px;
+    margin: 12px auto 0;
+    color: var(--color-muted);
+    line-height: 1.7;
+}
+
+/* =========================================
+   3. DETAIL PRODUIT
+========================================= */
+
+.breadcrumb.section {
+    padding: 22px 0 0;
+}
+
+.breadcrumb p {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 14px;
+}
+
+.breadcrumb a:hover {
+    color: var(--color-gold-text);
+    text-decoration: underline;
+}
+
+.product-detail__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 50px;
+}
+
+.product-detail__image {
+    min-width: 0;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: var(--color-cream);
+}
+
+.product-detail__image img {
+    width: 100%;
+    max-height: 480px;
+    padding: 20px;
+    object-fit: contain;
+}
+
+.product-detail__info {
+    min-width: 0;
+}
+
+.product-detail__info h1 {
+    margin-bottom: 12px;
+    font-size: clamp(28px, 4vw, 38px);
+}
+
+.product-detail__price {
+    margin-bottom: 14px;
+    color: var(--color-gold-text);
+    font-size: 26px;
+    font-weight: bold;
+}
+
+.product-detail__description {
+    color: var(--color-muted);
+    line-height: 1.8;
+}
+
+.product-detail__separator {
+    height: 1px;
+    margin: 22px 0;
+    background: var(--color-border);
+}
+
+.product-availability {
+    color: var(--color-success);
+    font-weight: 700;
+}
+
+.product-quantity {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    margin: 22px 0;
+}
+
+.product-detail__add {
+    width: 100%;
+    max-width: 360px;
+}
+
+#cart-message {
+    margin-top: 12px;
+    color: var(--color-success);
+    font-weight: 700;
+}
+
+.product-detail__back {
+    display: inline-block;
+    margin-top: 18px;
+    color: var(--color-muted);
+}
+
+.product-detail__back:hover {
+    color: var(--color-gold-text);
+}
+
+.product-description {
+    background: var(--color-cream);
+}
+
+.product-description__content {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.product-description__content h3 {
+    margin: 24px 0 8px;
+}
+
+.product-description__content p {
+    color: var(--color-muted);
+    line-height: 1.8;
+}
+
+/* =========================================
+   4. PANIER
+========================================= */
+
+.cart-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    align-items: start;
+    gap: 40px;
+}
+
+.cart-products {
+    min-width: 0;
+}
+
+.cart-products h2 {
+    margin-bottom: 20px;
+    font-size: 26px;
+}
+
+#empty-cart {
+    padding: 50px 20px;
+    text-align: center;
+}
+
+#empty-cart p {
+    color: var(--color-muted);
+}
+
+.continue-shopping {
+    display: inline-block;
+    margin-top: 25px;
+    color: var(--color-muted);
+}
+
+.continue-shopping:hover {
+    color: var(--color-gold-text);
+}
+
+/* Lignes d'articles générées par cart.js (à adapter aux classes réelles) */
+
+.cart-item {
+    display: grid;
+    grid-template-columns: 80px 1fr auto;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.cart-item img {
+    width: 80px;
+    height: 80px;
+    border-radius: var(--radius-small);
+    background: var(--color-cream);
+    object-fit: contain;
+}
+
+.cart-item__name {
+    font-family: var(--font-title);
+    font-size: 18px;
+}
+
+.cart-item__price {
+    color: var(--color-gold-text);
+    font-weight: 700;
+}
+
+.cart-item__remove {
+    border: none;
+    background: none;
+    color: var(--color-error);
+    text-decoration: underline;
+}
+
+/* Résumé */
+
+.cart-summary {
+    position: sticky;
+    top: 100px;
+    padding: 28px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+    box-shadow: var(--shadow);
+}
+
+.cart-summary h2 {
+    margin-bottom: 20px;
+    font-size: 22px;
+}
+
+.summary-line {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.summary-separator {
+    height: 1px;
+    margin: 16px 0;
+    background: var(--color-border);
+}
+
+.summary-total {
+    font-size: 19px;
+}
+
+.checkout-btn {
+    width: 100%;
+    margin-top: 18px;
+}
+
+/* =========================================
+   5. CONTACT
+========================================= */
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    align-items: start;
+    gap: 45px;
+}
+
+.contact-info {
+    min-width: 0;
+}
+
+.contact-info h2 {
+    margin: 10px 0 15px;
+    font-size: 30px;
+}
+
+.contact-info > p {
+    margin-bottom: 30px;
+    color: var(--color-muted);
+    line-height: 1.8;
+}
+
+.contact-info__item {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin: 25px 0;
+}
+
+.contact-icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--color-cream);
+    color: var(--color-gold-text);
+    font-size: 23px;
+}
+
+.contact-info__item h3 {
+    margin-bottom: 2px;
+    font-size: 17px;
+}
+
+.contact-info__item p {
+    margin: 0;
+    color: var(--color-muted);
+    overflow-wrap: anywhere;
+}
+
+.contact-social {
+    margin-top: 35px;
+}
+
+.contact-social h3 {
+    font-size: 17px;
+}
+
+.contact-social a {
+    display: inline-block;
+    margin: 12px 18px 0 0;
+    color: var(--color-gold-text);
+    font-weight: 700;
+}
+
+.contact-social a:hover {
+    text-decoration: underline;
+}
+
+.contact-form-container {
+    min-width: 0;
+    padding: 35px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+    box-shadow: var(--shadow);
+}
+
+.contact-form-container h2 {
+    margin-bottom: 25px;
+}
+
+.contact-submit {
+    width: 100%;
+}
+
+/* =========================================
+   6. RESPONSIVE TABLETTE
+========================================= */
+
+@media (max-width: 900px) {
+
+    .hero__container,
+    .promotion__container {
+        gap: 25px;
+    }
+
+    .hero__image img {
+        max-height: 350px;
+    }
+
+    .product-detail__grid {
+        gap: 30px;
+    }
+
+    .cart-layout {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .cart-summary {
+        position: static;
+    }
+
+    .contact-grid {
+        gap: 30px;
+    }
+}
+
+/* =========================================
+   7. RESPONSIVE MOBILE
+========================================= */
+
+@media (max-width: 700px) {
+
+    .contact-grid,
+    .product-detail__grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .hero {
+        padding: 40px 0;
+    }
+
+    .hero__container,
+    .promotion__container {
+        grid-template-columns: 1fr;
+    }
+
+    .hero__image {
+        order: -1;
+    }
+
+    .hero__image img {
+        max-height: 300px;
+    }
+
+    .promotion {
+        padding: 45px 0;
+    }
+
+    .shop-hero,
+    .cart-hero,
+    .contact-hero {
+        padding: 45px 0;
+    }
+
+    .product-detail__add {
+        max-width: none;
+    }
+
+    .cart-item {
+        grid-template-columns: 64px 1fr;
+    }
+
+    .cart-item img {
+        width: 64px;
+        height: 64px;
+    }
+
+    .cart-summary,
+    .contact-form-container {
+        padding: 20px;
+    }
+
+    .contact-info h2 {
+        font-size: 25px;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .contact-form-container {
+        padding: 15px;
+    }
+}
+
+/* =========================================
+   8. FORMULAIRE DE CONTACT (design renforcé)
+   Cible directement #contact-form : fonctionne même si
+   les classes .form-group ne sont pas appliquées.
+========================================= */
+
+#contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+#contact-form .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+}
+
+#contact-form label {
+    display: block;
+    color: var(--color-heading);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+#contact-form input,
+#contact-form select,
+#contact-form textarea {
+    display: block;
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-small);
+    outline: none;
+    background: var(--color-surface);
+    color: var(--color-text);
+    font-family: inherit;
+    font-size: 15px;
+    transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+#contact-form textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+#contact-form input:focus,
+#contact-form select:focus,
+#contact-form textarea:focus {
+    border-color: var(--color-gold);
+    box-shadow: 0 0 0 3px rgba(201, 160, 68, 0.25);
+}
+
+#contact-form .contact-submit {
+    margin-top: 6px;
+}
+
+/* =========================================
+   9. BOUTONS DES CARTES PRODUITS (design)
+========================================= */
+
+.product-card > .btn,
+.product-card__footer .btn {
+    width: auto;
+    min-height: 42px;
+    padding: 10px 22px;
+    font-size: 14px;
+}
+
+.product-card > .btn {
+    align-self: center;
+    margin: auto 16px 20px;
+}
+
+/* =========================================
+   10. RETOUCHES
+========================================= */
+
+#contact-form label {
+    margin: 0;
+}
+
+.product-card__footer {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding-top: 16px;
+    text-align: center;
+}
