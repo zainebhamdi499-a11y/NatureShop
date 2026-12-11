@@ -1,161 +1,158 @@
 
 document.addEventListener("DOMContentLoaded", function () {
 
+    // 1. RÉCUPÉRER LES ÉLÉMENTS HTML
     const liste = document.querySelector("#cart-items");
     const panierVide = document.querySelector("#empty-cart");
-    const sousTotalElement = document.querySelector("#cart-subtotal");
-    const livraisonElement = document.querySelector("#cart-delivery");
-    const totalElement = document.querySelector("#cart-total");
+
+    const sousTotal = document.querySelector("#cart-subtotal");
+    const livraison = document.querySelector("#cart-delivery");
+    const total = document.querySelector("#cart-total");
+
     const boutonCommande = document.querySelector("#checkout-btn");
 
+
+    // 2. RÉCUPÉRER LE PANIER
     function lirePanier() {
         return JSON.parse(localStorage.getItem("cart")) || [];
     }
 
-    function sauvegarderPanier(panier) {
+
+    // 3. SAUVEGARDER LE PANIER
+    function sauvegarder(panier) {
         localStorage.setItem("cart", JSON.stringify(panier));
     }
 
-    function afficherPrix(prix) {
+
+    // 4. AFFICHER LE PRIX
+    function prixTND(prix) {
         return prix.toFixed(3) + " TND";
     }
 
+
+    // 5. AFFICHER LES PRODUITS
     function afficherPanier() {
 
-        const panier = lirePanier();
-
-        if (!liste) return;
+        let panier = lirePanier();
 
         liste.innerHTML = "";
 
-        if (panier.length === 0) {
-            if (panierVide) panierVide.hidden = false;
-        } else {
-            if (panierVide) panierVide.hidden = true;
-        }
+        panierVide.hidden = panier.length !== 0;
 
-        let sousTotal = 0;
+        let somme = 0;
 
         panier.forEach(function (produit, index) {
 
-            const prix = Number(produit.price);
-            const quantite = Number(produit.quantity);
-            sousTotal += prix * quantite;
+            somme += produit.price * produit.quantity;
 
             const article = document.createElement("article");
-            article.className = "cart-item";
-
-            const image = document.createElement("img");
-            image.src = produit.image;
-            image.alt = produit.name;
-            image.width = 90;
 
             const nom = document.createElement("h3");
             nom.textContent = produit.name;
 
-            const prixElement = document.createElement("p");
-            prixElement.textContent = afficherPrix(prix);
+            const prix = document.createElement("p");
+            prix.textContent = prixTND(produit.price);
 
-            const quantiteElement = document.createElement("input");
-            quantiteElement.type = "number";
-            quantiteElement.min = "1";
-            quantiteElement.max = "10";
-            quantiteElement.value = quantite;
-            quantiteElement.setAttribute("aria-label", "Quantité de " + produit.name);
+            const quantite = document.createElement("input");
+            quantite.type = "number";
+            quantite.min = 1;
+            quantite.max = 10;
+            quantite.value = produit.quantity;
 
-            quantiteElement.addEventListener("change", function () {
+            // Modifier la quantité
+            quantite.addEventListener("change", function () {
 
-                let nouvelleQuantite = Number(quantiteElement.value);
+                let nouvelleQuantite = Number(quantite.value);
 
-                if (!Number.isInteger(nouvelleQuantite) ||
-                    nouvelleQuantite < 1 ||
-                    nouvelleQuantite > 10) {
-                    alert("La quantité doit être entre 1 et 10.");
-                    quantiteElement.value = quantite;
+                if (nouvelleQuantite < 1 || nouvelleQuantite > 10) {
+                    alert("Quantité entre 1 et 10 !");
+                    quantite.value = produit.quantity;
                     return;
                 }
 
                 panier[index].quantity = nouvelleQuantite;
-                sauvegarderPanier(panier);
+
+                sauvegarder(panier);
                 afficherPanier();
+
             });
 
+
+            // Supprimer le produit
             const supprimer = document.createElement("button");
-            supprimer.type = "button";
             supprimer.textContent = "Supprimer";
 
             supprimer.addEventListener("click", function () {
+
                 panier.splice(index, 1);
-                sauvegarderPanier(panier);
+
+                sauvegarder(panier);
                 afficherPanier();
+
             });
 
-            const ligneTotal = document.createElement("p");
-            ligneTotal.textContent = "Total : " +
-                afficherPrix(prix * quantite);
 
-            article.append(
-                image,
-                nom,
-                prixElement,
-                quantiteElement,
-                ligneTotal,
-                supprimer
-            );
+            // Afficher le total du produit
+            const totalProduit = document.createElement("p");
+
+            totalProduit.textContent =
+                "Total : " + prixTND(produit.price * produit.quantity);
+
+
+            // Ajouter les éléments dans HTML
+            article.append(nom, prix, quantite, totalProduit, supprimer);
 
             liste.appendChild(article);
+
         });
 
-        // LIVRAISON GRATUITE POUR CETTE DÉMO
-        const livraison = 0;
-        const total = sousTotal + livraison;
 
-        if (sousTotalElement) {
-            sousTotalElement.textContent = afficherPrix(sousTotal);
-        }
+        // 6. CALCULER LE TOTAL
+        const fraisLivraison = 0;
 
-        if (livraisonElement) {
-            livraisonElement.textContent = afficherPrix(livraison);
-        }
+        sousTotal.textContent = prixTND(somme);
 
-        if (totalElement) {
-            totalElement.textContent = afficherPrix(total);
-        }
+        livraison.textContent = prixTND(fraisLivraison);
 
-        if (boutonCommande) {
-            boutonCommande.disabled = panier.length === 0;
-        }
+        total.textContent = prixTND(somme + fraisLivraison);
 
-        if (typeof window.actualiserCompteur === "function") {
+
+        // Désactiver le bouton si le panier est vide
+        boutonCommande.disabled = panier.length === 0;
+
+
+        // Actualiser le compteur
+        if (window.actualiserCompteur) {
             window.actualiserCompteur();
         }
+
     }
 
-    // PASSER COMMANDE
-    if (boutonCommande) {
-        boutonCommande.addEventListener("click", function () {
 
-            const panier = lirePanier();
+    // 7. PASSER LA COMMANDE
+    boutonCommande.addEventListener("click", function () {
 
-            if (panier.length === 0) {
-                alert("Votre panier est vide !");
-                return;
-            }
+        let panier = lirePanier();
 
-            const confirmation = confirm(
-                "Confirmez-vous votre commande ?"
-            );
+        if (panier.length === 0) {
+            alert("Votre panier est vide !");
+            return;
+        }
 
-            if (confirmation) {
-                localStorage.removeItem("cart");
+        if (confirm("Confirmer votre commande ?")) {
 
-                alert("Merci pour votre commande chez NatureShop !");
+            localStorage.removeItem("cart");
 
-                afficherPanier();
-            }
-        });
-    }
+            alert("Merci pour votre commande chez NatureShop !");
 
+            afficherPanier();
+
+        }
+
+    });
+
+
+    // AFFICHER LE PANIER AU DÉPART
     afficherPanier();
 
 });

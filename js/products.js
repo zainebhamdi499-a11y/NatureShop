@@ -1,93 +1,42 @@
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    // =====================================
-    // 1. RÉCUPÉRER LES ÉLÉMENTS HTML
-    // =====================================
-
+    // Récupérer les éléments HTML
     const recherche = document.querySelector("#product-search");
     const filtre = document.querySelector("#category-filter");
-    const produits = document.querySelectorAll(
-        "#product-grid .product-card"
-    );
+    const produits = document.querySelectorAll(".product-card");
     const message = document.querySelector("#no-results");
 
 
-    // =====================================
-    // 2. RÉCUPÉRER LA CATÉGORIE DE L'URL
-    // =====================================
-
+    // Récupérer la catégorie depuis l'URL
     const parametres = new URLSearchParams(window.location.search);
-    const categorieURL = parametres.get("categorie");
+    const categorie = parametres.get("categorie");
 
-    if (categorieURL && filtre) {
-
-        // Vérifier que la catégorie existe dans le select
-        const optionExiste = Array.from(filtre.options).some(
-            option => option.value === categorieURL
-        );
-
-        if (optionExiste) {
-            filtre.value = categorieURL;
-        }
-
+    if (categorie && filtre) {
+        filtre.value = categorie;
     }
 
 
-    // =====================================
-    // 3. NORMALISER LE TEXTE
-    // =====================================
-
-    function normaliserTexte(texte) {
-
-        return texte
-            .toLowerCase()
-            .normalize("NFD")
-            .replace(/[\u0300-\u036f]/g, "")
-            .trim();
-
-    }
-
-
-    // =====================================
-    // 4. FONCTION DE FILTRAGE
-    // =====================================
-
+    // Fonction pour chercher et filtrer
     function filtrerProduits() {
 
-        // Récupérer le texte recherché
-        const texte = recherche
-            ? normaliserTexte(recherche.value)
-            : "";
+        const texte = recherche ? recherche.value.toLowerCase() : "";
+        const categorieChoisie = filtre ? filtre.value : "";
 
-        // Récupérer la catégorie sélectionnée
-        const categorie = filtre
-            ? filtre.value
-            : "";
+        let nombre = 0;
 
-        let nombreVisible = 0;
-
-
-        // Parcourir tous les produits
         produits.forEach(function (produit) {
 
-            const nom = normaliserTexte(produit.textContent);
-
+            const nom = produit.textContent.toLowerCase();
             const categorieProduit = produit.dataset.category;
 
-            // Vérifier la recherche
-            const correspondRecherche = nom.includes(texte);
-
-            // Vérifier la catégorie
-            const correspondCategorie =
-                categorie === "" || categorieProduit === categorie;
-
-
-            // Afficher ou masquer le produit
-            if (correspondRecherche && correspondCategorie) {
+            if (
+                nom.includes(texte) &&
+                (categorieChoisie === "" || categorieProduit === categorieChoisie)
+            ) {
 
                 produit.style.display = "";
-                nombreVisible++;
+                nombre++;
 
             } else {
 
@@ -97,54 +46,25 @@ document.addEventListener("DOMContentLoaded", function () {
 
         });
 
-
-        // =====================================
-        // 5. MESSAGE AUCUN RÉSULTAT
-        // =====================================
-
+        // Afficher le message si aucun produit
         if (message) {
-
-            message.hidden = nombreVisible !== 0;
-
+            message.hidden = nombre > 0;
         }
 
     }
 
 
-    // =====================================
-    // 6. ÉVÉNEMENT DE RECHERCHE
-    // =====================================
-
+    // Quand on écrit dans la recherche
     if (recherche) {
-
-        recherche.addEventListener("input", function () {
-
-            filtrerProduits();
-
-        });
-
+        recherche.addEventListener("input", filtrerProduits);
     }
 
-
-    // =====================================
-    // 7. ÉVÉNEMENT DU FILTRE
-    // =====================================
-
+    // Quand on change la catégorie
     if (filtre) {
-
-        filtre.addEventListener("change", function () {
-
-            filtrerProduits();
-
-        });
-
+        filtre.addEventListener("change", filtrerProduits);
     }
 
-
-    // =====================================
-    // 8. AFFICHAGE INITIAL
-    // =====================================
-
+    // Affichage initial
     filtrerProduits();
 
 });

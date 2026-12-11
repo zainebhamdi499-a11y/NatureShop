@@ -1,7 +1,7 @@
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    // LISTE DES PRODUITS
+    // 1. LES 6 PRODUITS
     const produits = {
 
         serum: {
@@ -48,7 +48,6 @@ document.addEventListener("DOMContentLoaded", function () {
             usage: "Respecter les conseils d'utilisation indiqués sur le produit."
         },
 
-        // NOUVEAU PRODUIT 1
         masque: {
             id: "masque",
             name: "Masque Purifiant",
@@ -60,7 +59,6 @@ document.addEventListener("DOMContentLoaded", function () {
             usage: "Appliquer sur le visage, laisser agir puis rincer."
         },
 
-        // NOUVEAU PRODUIT 2
         lait: {
             id: "lait",
             name: "Lait Corporel",
@@ -74,142 +72,106 @@ document.addEventListener("DOMContentLoaded", function () {
 
     };
 
-    // RÉCUPÉRER LE PRODUIT DEPUIS L'URL
-    const parametres = new URLSearchParams(window.location.search);
-    const idProduit = parametres.get("product");
-    const produit = produits[idProduit];
 
-    // VÉRIFIER LE PRODUIT
+    // 2. RÉCUPÉRER LE PRODUIT
+    const url = new URLSearchParams(window.location.search);
+    const id = url.get("product");
+
+    const produit = produits[id];
+
     if (!produit) {
-        const nom = document.querySelector("#product-name");
-
-        if (nom) {
-            nom.textContent = "Produit introuvable";
-        }
-
+        document.querySelector("#product-name").textContent =
+            "Produit introuvable";
         return;
     }
 
-    // AFFICHER LES INFORMATIONS
-    function afficherTexte(selecteur, valeur) {
-        const element = document.querySelector(selecteur);
 
-        if (element) {
-            element.textContent = valeur;
-        }
-    }
+    // 3. AFFICHER LES INFORMATIONS
+    document.querySelector("#breadcrumb-product").textContent = produit.name;
+    document.querySelector("#product-name").textContent = produit.name;
+    document.querySelector("#product-price").textContent =
+        produit.price.toFixed(3) + " TND";
 
-    afficherTexte("#breadcrumb-product", produit.name);
-    afficherTexte("#product-name", produit.name);
-    afficherTexte("#product-price", produit.price.toFixed(3) + " TND");
-    afficherTexte("#product-description", produit.description);
-    afficherTexte("#product-category", produit.category);
-    afficherTexte("#product-long-description", produit.longDescription);
-    afficherTexte("#product-usage", produit.usage);
+    document.querySelector("#product-description").textContent = produit.description;
+    document.querySelector("#product-category").textContent = produit.category;
+    document.querySelector("#product-long-description").textContent = produit.longDescription;
+    document.querySelector("#product-usage").textContent = produit.usage;
 
-    // AFFICHER IMAGE
     const image = document.querySelector("#product-image");
+    image.src = produit.image;
+    image.alt = produit.name;
 
-    if (image) {
-        image.src = produit.image;
-        image.alt = produit.name;
-    }
 
-    // GESTION QUANTITÉ
+    // 4. GÉRER LA QUANTITÉ
     const quantite = document.querySelector("#quantity");
-    const diminuer = document.querySelector("#decrease-quantity");
-    const augmenter = document.querySelector("#increase-quantity");
 
-    if (quantite) {
-        quantite.value = 1;
-        quantite.min = 1;
-        quantite.max = 10;
-    }
+    quantite.value = 1;
+    quantite.min = 1;
+    quantite.max = 10;
 
-    if (diminuer && quantite) {
-        diminuer.addEventListener("click", function () {
+    document.querySelector("#increase-quantity").addEventListener("click", function () {
 
-            const valeur = Number(quantite.value);
+        if (Number(quantite.value) < 10) {
+            quantite.value = Number(quantite.value) + 1;
+        }
 
-            quantite.value = Math.max(1, valeur - 1);
+    });
 
+    document.querySelector("#decrease-quantity").addEventListener("click", function () {
+
+        if (Number(quantite.value) > 1) {
+            quantite.value = Number(quantite.value) - 1;
+        }
+
+    });
+
+
+    // 5. AJOUTER AU PANIER
+    document.querySelector("#add-to-cart").addEventListener("click", function () {
+
+        const nombre = Number(quantite.value);
+
+        if (!Number.isInteger(nombre) || nombre < 1 || nombre > 10) {
+            alert("Choisissez une quantité entre 1 et 10.");
+            return;
+        }
+
+        let panier = JSON.parse(localStorage.getItem("cart")) || [];
+
+        const existant = panier.find(function (element) {
+            return element.id === produit.id;
         });
-    }
 
-    if (augmenter && quantite) {
-        augmenter.addEventListener("click", function () {
+        if (existant) {
 
-            const valeur = Number(quantite.value);
-
-            quantite.value = Math.min(10, valeur + 1);
-
-        });
-    }
-
-    // AJOUTER AU PANIER
-    const boutonAjouter = document.querySelector("#add-to-cart");
-    const message = document.querySelector("#cart-message");
-
-    if (boutonAjouter) {
-
-        boutonAjouter.addEventListener("click", function () {
-
-            const nombre = quantite ? Number(quantite.value) : 1;
-
-            // Vérifier quantité
-            if (!Number.isInteger(nombre) || nombre < 1 || nombre > 10) {
-                alert("Choisissez une quantité entre 1 et 10.");
+            if (existant.quantity + nombre > 10) {
+                alert("Maximum 10 produits.");
                 return;
             }
 
-            // Récupérer panier
-            let panier = JSON.parse(localStorage.getItem("cart")) || [];
+            existant.quantity += nombre;
 
-            // Chercher produit existant
-            const produitExistant = panier.find(function (element) {
-                return element.id === produit.id;
+        } else {
+
+            panier.push({
+                id: produit.id,
+                name: produit.name,
+                price: produit.price,
+                image: produit.image,
+                quantity: nombre
             });
 
-            if (produitExistant) {
+        }
 
-                // Limite quantité totale
-                if (produitExistant.quantity + nombre > 10) {
-                    alert("La quantité maximale pour ce produit est de 10.");
-                    return;
-                }
+        localStorage.setItem("cart", JSON.stringify(panier));
 
-                produitExistant.quantity += nombre;
+        document.querySelector("#cart-message").textContent =
+            "Produit ajouté au panier avec succès !";
 
-            } else {
+        if (window.actualiserCompteur) {
+            window.actualiserCompteur();
+        }
 
-                // Ajouter nouveau produit
-                panier.push({
-                    id: produit.id,
-                    name: produit.name,
-                    price: produit.price,
-                    image: produit.image,
-                    quantity: nombre
-                });
-
-            }
-
-            // Sauvegarder panier
-            localStorage.setItem("cart", JSON.stringify(panier));
-
-            // Message confirmation
-            if (message) {
-                message.textContent = "Produit ajouté au panier avec succès !";
-            } else {
-                alert("Produit ajouté au panier !");
-            }
-
-            // Actualiser compteur
-            if (typeof window.actualiserCompteur === "function") {
-                window.actualiserCompteur();
-            }
-
-        });
-
-    }
+    });
 
 });

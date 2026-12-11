@@ -1,59 +1,68 @@
 
 document.addEventListener("DOMContentLoaded", function () {
 
+    // 1. RÉCUPÉRER LE FORMULAIRE
     const formulaire = document.querySelector("#contact-form");
-    const messageConfirmation = document.querySelector("#form-message");
+    const resultat = document.querySelector("#form-message");
 
+    // Vérifier si le formulaire existe
     if (!formulaire) return;
 
+
+    // 2. ENVOYER LE FORMULAIRE
     formulaire.addEventListener("submit", function (event) {
 
         event.preventDefault();
 
-        const nom = document.querySelector("#fullname");
-        const email = document.querySelector("#email");
-        const sujet = document.querySelector("#subject");
-        const message = document.querySelector("#message");
+        // Récupérer les valeurs
+        const nom = document.querySelector("#fullname").value.trim();
+        const email = document.querySelector("#email").value.trim();
+        const sujet = document.querySelector("#subject").value.trim();
+        const message = document.querySelector("#message").value.trim();
 
-        if (!nom || !email || !sujet || !message) return;
 
-        // Vérifier les champs vides
-        if (
-            nom.value.trim() === "" ||
-            email.value.trim() === "" ||
-            sujet.value.trim() === "" ||
-            message.value.trim() === ""
-        ) {
+        // 3. VÉRIFIER LES CHAMPS
+        if (nom === "" || email === "" || sujet === "" || message === "") {
+
             afficherMessage("Veuillez remplir tous les champs.", "error");
             return;
+
         }
 
-        // Vérifier le format de l'email
+
+        // 4. VÉRIFIER L'EMAIL
         const expressionEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-        if (!expressionEmail.test(email.value.trim())) {
-            afficherMessage("Veuillez saisir une adresse email valide.", "error");
+        if (!expressionEmail.test(email)) {
+
+            afficherMessage("Email invalide !", "error");
             return;
+
         }
 
-        afficherMessage(
-            "Merci " + nom.value.trim() +
-            " ! Votre message a été validé.",
-            "success"
-        );
+
+        // 5. AFFICHER LA CONFIRMATION
+        afficherMessage("Merci " + nom + " ! Votre message a été validé.", "success");
 
         formulaire.reset();
+
     });
 
+
+    // 6. AFFICHER UN MESSAGE
     function afficherMessage(texte, type) {
 
-        if (!messageConfirmation) {
+        if (resultat) {
+
+            resultat.textContent = texte;
+            resultat.className = "form-message " + type;
+
+        } else {
+
             alert(texte);
-            return;
+
         }
 
-        messageConfirmation.textContent = texte;
-        messageConfirmation.className = "form-message " + type;
     }
 
 });
