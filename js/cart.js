@@ -108,7 +108,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
         // 6. CALCULER LE TOTAL
-        const fraisLivraison = 0;
+        const fraisLivraison = 10;
 
         sousTotal.textContent = prixTND(somme);
 
